@@ -148,8 +148,10 @@ test('theme configuration adheres to verified accent tokens', async () => {
   const { join } = await import('node:path')
 
   const css = await readFile(join(process.cwd(), 'src/index.css'), 'utf8')
-  assert.match(css, /--color-accent:\s*#FF7A5C;/, 'index.css must define confirmed --color-accent')
-  assert.match(css, /--color-accent-strong:\s*#FF967D;/, 'index.css must define confirmed --color-accent-strong')
+  assert.match(css, /--color-accent:\s*#E8A35F;/, 'index.css must define confirmed --color-accent')
+  assert.match(css, /--color-accent-strong:\s*#F0B97F;/, 'index.css must define confirmed --color-accent-strong')
+  assert.match(css, /--color-canvas:\s*#12100E;/, 'index.css must define confirmed --color-canvas')
+  assert.match(css, /font-family: 'Newsreader'/, 'index.css must load Newsreader')
 })
 
 test('route preloader correctly registers handlers and resolves paths for first-click reliability', async () => {
