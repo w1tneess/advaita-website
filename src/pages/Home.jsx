@@ -12,9 +12,10 @@ import RuleSection from '@/components/features/home/RuleSection.jsx'
 const ROUTE = PUBLIC_ROUTES.find((route) => route.key === 'home')
 
 export default function Home() {
-  const { featuredProjects, publicProjects = [], philosophy, publicNotes, profile } = useContent()
+  const { publicProjects = [], philosophy, publicNotes, profile } = useContent()
   // Featured first, then site order (projects carry no dates).
-  const latestProject = [...publicProjects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))[0]
+  const orderedProjects = [...publicProjects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+  const latestProject = orderedProjects[0]
 
   return (
     <>
@@ -22,7 +23,7 @@ export default function Home() {
       <HeroSection profile={profile} latestNote={publicNotes?.[0]} latestProject={latestProject} />
       <RuleSection profile={profile} />
       <NotesSection notes={publicNotes} thinkers={philosophy?.thinkers} />
-      <SelectedProjectsSection featuredProjects={featuredProjects} />
+      <SelectedProjectsSection projects={orderedProjects} />
       <ActiveInquiriesSection philosophy={philosophy} />
     </>
   )

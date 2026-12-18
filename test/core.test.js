@@ -252,3 +252,16 @@ test('photoStoragePaths covers originals and every resized variant', async () =>
   assert.deepEqual(photoStoragePaths(gallery), ['pht-a-img1.jpg', 'pht-a-img1-400w.jpg', 'pht-a-img2.png'])
   assert.deepEqual(photoStoragePaths({ image_url: 'https://example.com/x.jpg' }), [])
 })
+
+test('project images map to real projects and files', async () => {
+  const { PROJECT_IMAGES } = await import('../src/config/projectImages.js')
+  const { readFileSync, existsSync } = await import('node:fs')
+  const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+  const slugs = new Set(projects.map((p) => p.slug))
+  for (const [slug, img] of Object.entries(PROJECT_IMAGES)) {
+    assert.ok(slugs.has(slug), `unknown slug ${slug}`)
+    assert.ok(existsSync(new URL(`../public${img.src}`, import.meta.url)), `missing file ${img.src}`)
+    assert.ok(Number.isInteger(img.width) && img.width > 0)
+    assert.ok(Number.isInteger(img.height) && img.height > 0)
+  }
+})
