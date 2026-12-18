@@ -41,10 +41,13 @@ export default function HeroSection({ profile = {}, latestNote = null, latestPro
   return (
     <section aria-labelledby="hero-heading">
       <div className="shell pt-28 pb-16 lg:pt-32 lg:pb-20">
-        <h1 id="hero-heading">
+        <p aria-hidden="true" className="text-[13px] text-text-3">
+          <span className="text-accent">a-</span> not + <span className="text-accent">dvaita</span> two
+        </p>
+        <h1 id="hero-heading" className="group/name">
           <span className="sr-only">{first} {last}</span>
           <span aria-hidden="true" className="block font-display text-[clamp(3.25rem,2rem+6vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
-            {first} <em className="font-normal text-muted">{last}</em>
+            <span className="inline-block transition-[margin] duration-500 motion-reduce:transition-none group-hover/name:mr-[0.12em]">{first[0]}</span>{first.slice(1)} <em className="font-normal text-muted">{last}</em>
           </span>
         </h1>
         <p className="settle mt-4 text-[14px] text-text-3" style={{ '--settle-delay': '150ms' }}>

@@ -6,3 +6,5 @@ export const PROJECT_IMAGES = {
   declutter: img('declutter', 524),
   'w1tos-ui': img('w1tos-ui', 491),
 }
+
+export const HOME_HIDDEN_PROJECTS = ['declutter', 'supportadvaita', 'w1tos-ui']

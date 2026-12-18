@@ -265,3 +265,12 @@ test('project images map to real projects and files', async () => {
     assert.ok(Number.isInteger(img.height) && img.height > 0)
   }
 })
+
+test('home-hidden projects exist in projects.json', async () => {
+  const { HOME_HIDDEN_PROJECTS } = await import('../src/config/projectImages.js')
+  const { readFileSync } = await import('node:fs')
+  const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+  const slugs = new Set(projects.map((p) => p.slug))
+  assert.ok(HOME_HIDDEN_PROJECTS.length > 0)
+  for (const slug of HOME_HIDDEN_PROJECTS) assert.ok(slugs.has(slug), `unknown slug ${slug}`)
+})
