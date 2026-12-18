@@ -17,7 +17,7 @@ export default function ProjectTile({ project, index = 0 }) {
     // data-reveal animates `transform` on the article, so the hover lift lives on the inner card (`translate`).
     <article data-reveal style={{ '--i': index }}>
       <div
-        className="group/card overflow-hidden rounded-[14px] bg-surface p-5 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.55)] transition-[translate,box-shadow] duration-300 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent hover:translate-y-[-6px] hover:shadow-[0_36px_60px_-24px_rgb(0_0_0/0.6)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="group/card overflow-hidden rounded-[14px] bg-surface p-5 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.55)] transition-[translate,box-shadow] duration-300 h-full lg:h-auto has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent hover:translate-y-[-6px] hover:shadow-[0_36px_60px_-24px_rgb(0_0_0/0.6)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         style={{ background: GLOW }}
       >
         <div className="-mx-5 -mt-5 aspect-[16/10] overflow-hidden bg-raised [mask-image:linear-gradient(#000_65%,transparent)]">
