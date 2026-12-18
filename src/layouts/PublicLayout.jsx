@@ -8,7 +8,6 @@ import Footer from '../components/layout/Footer.jsx'
 import Header from '../components/layout/Header.jsx'
 import SkipLink from '../components/layout/SkipLink.jsx'
 import BackToTopButton from '../components/ui/BackToTopButton.jsx'
-import CookieBanner from '../components/ui/CookieBanner.jsx'
 import ErrorBoundary from '../components/ui/ErrorBoundary.jsx'
 import PageFallback from '../components/ui/PageFallback.jsx'
 import { useContent } from '../lib/content.jsx'
@@ -134,7 +133,6 @@ export default function PublicLayout() {
 
         {/* Global Interactive Aids */}
         <BackToTopButton />
-        <CookieBanner />
       </div>
     </div>
   )

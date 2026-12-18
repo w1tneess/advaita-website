@@ -21,10 +21,10 @@ export default function Home() {
     <>
       <Seo title={ROUTE.title} description={ROUTE.description} path="/" />
       <HeroSection profile={profile} latestNote={publicNotes?.[0]} latestProject={latestProject} />
-      <RuleSection profile={profile} />
       <NotesSection notes={publicNotes} thinkers={philosophy?.thinkers} />
       <SelectedProjectsSection projects={orderedProjects} />
       <ActiveInquiriesSection philosophy={philosophy} />
+      <RuleSection profile={profile} />
     </>
   )
 }

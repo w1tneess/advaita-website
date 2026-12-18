@@ -9,7 +9,7 @@ export default function NotesSection({ notes = [], thinkers = [] }) {
   const nameOf = (id) => thinkers.find((t) => t.id === id)?.name
 
   return (
-    <section className="shell folio py-24 lg:py-32" aria-labelledby="notes-heading">
+    <section className="shell folio py-20 lg:py-28" aria-labelledby="notes-heading">
       <div className="folio-margin mb-8 lg:mb-0" data-reveal>
         <h2 id="notes-heading" className="text-[length:var(--text-2xl)] tracking-[-0.03em]">Notes</h2>
         <PenStroke seed={0} className="mt-1" />
@@ -29,7 +29,7 @@ export default function NotesSection({ notes = [], thinkers = [] }) {
               className="group grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline lg:py-7"
             >
               <span className="flex items-baseline gap-3">
-                <span className="text-[length:var(--text-xl)] leading-tight tracking-[-0.025em] transition-transform duration-300 ease-[var(--ease-soft)] group-hover:translate-x-2">
+                <span className="font-display font-normal text-[length:var(--text-2xl)] leading-tight tracking-[-0.025em] transition-transform duration-300 ease-[var(--ease-soft)] group-hover:translate-x-2">
                   {note.title}
                 </span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true" />

@@ -171,13 +171,14 @@ export default function Footer() {
         </p>
       </div>
 
-      <div className="shell mt-16 flex flex-col gap-3 border-t border-line pt-5 pr-16 text-[13px] text-text-3 sm:flex-row sm:items-center sm:justify-between lg:pr-24">
+      <div className="shell mt-16 flex flex-col gap-3 border-t border-line pt-5 pr-16 text-[14px] text-text-3 sm:flex-row sm:items-center sm:justify-between lg:pr-24">
         <p className="flex flex-wrap items-baseline gap-x-3 tabular-nums">
           <span>&copy; {year} {name}</span>
           <span className="mark-label !text-[1.05rem] text-muted">ex duris gloria</span>
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-1">
-          <li><Link to="/privacy" className="inline-block py-1 transition-colors hover:text-ink">Privacy</Link></li>
+          <li className="py-1">No cookies, no tracking.</li>
+          <li><Link to="/privacy" className="inline-block py-1 underline underline-offset-4 transition-colors hover:text-ink">Privacy</Link></li>
           <li><Link to="/terms" className="inline-block py-1 transition-colors hover:text-ink">Terms</Link></li>
           <li><a href="https://support.advaitachandra.in" target="_blank" rel="noopener noreferrer" className="inline-block py-1 transition-colors hover:text-ink">Support my work</a></li>
         </ul>
