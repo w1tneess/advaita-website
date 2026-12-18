@@ -148,8 +148,10 @@ test('theme configuration adheres to verified accent tokens', async () => {
   const { join } = await import('node:path')
 
   const css = await readFile(join(process.cwd(), 'src/index.css'), 'utf8')
-  assert.match(css, /--color-accent:\s*#FF7A5C;/, 'index.css must define confirmed --color-accent')
-  assert.match(css, /--color-accent-strong:\s*#FF967D;/, 'index.css must define confirmed --color-accent-strong')
+  assert.match(css, /--color-accent:\s*#E8A35F;/, 'index.css must define confirmed --color-accent')
+  assert.match(css, /--color-accent-strong:\s*#F0B97F;/, 'index.css must define confirmed --color-accent-strong')
+  assert.match(css, /--color-canvas:\s*#12100E;/, 'index.css must define confirmed --color-canvas')
+  assert.match(css, /font-family: 'Newsreader'/, 'index.css must load Newsreader')
 })
 
 test('route preloader correctly registers handlers and resolves paths for first-click reliability', async () => {
@@ -249,4 +251,26 @@ test('photoStoragePaths covers originals and every resized variant', async () =>
   }
   assert.deepEqual(photoStoragePaths(gallery), ['pht-a-img1.jpg', 'pht-a-img1-400w.jpg', 'pht-a-img2.png'])
   assert.deepEqual(photoStoragePaths({ image_url: 'https://example.com/x.jpg' }), [])
+})
+
+test('project images map to real projects and files', async () => {
+  const { PROJECT_IMAGES } = await import('../src/config/projectImages.js')
+  const { readFileSync, existsSync } = await import('node:fs')
+  const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+  const slugs = new Set(projects.map((p) => p.slug))
+  for (const [slug, img] of Object.entries(PROJECT_IMAGES)) {
+    assert.ok(slugs.has(slug), `unknown slug ${slug}`)
+    assert.ok(existsSync(new URL(`../public${img.src}`, import.meta.url)), `missing file ${img.src}`)
+    assert.ok(Number.isInteger(img.width) && img.width > 0)
+    assert.ok(Number.isInteger(img.height) && img.height > 0)
+  }
+})
+
+test('home-hidden projects exist in projects.json', async () => {
+  const { HOME_HIDDEN_PROJECTS } = await import('../src/config/projectImages.js')
+  const { readFileSync } = await import('node:fs')
+  const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+  const slugs = new Set(projects.map((p) => p.slug))
+  assert.ok(HOME_HIDDEN_PROJECTS.length > 0)
+  for (const slug of HOME_HIDDEN_PROJECTS) assert.ok(slugs.has(slug), `unknown slug ${slug}`)
 })

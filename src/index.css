@@ -3,46 +3,49 @@
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Caveat'; src: url('/fonts/caveat-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
 
 /* ---------------------------------------------------------------------------
-   DESIGN SYSTEM: Four inks (see DESIGN.md)
-   Cool graphite chrome. The only colour is the four marks a careful notebook uses:
-   fact (blue pencil), inference (highlighter), opinion (red pen), unknown (graphite).
-   Switzer for everything, Caveat only for margin marks that name an ink.
+   DESIGN SYSTEM: Reading room
+   Warm dark ground, one amber accent, Newsreader for headings, Switzer for text.
+   The four inks (fact, inference, opinion, unknown) remain only as claim marks,
+   named in Caveat in the margin.
 --------------------------------------------------------------------------- */
 
 @theme {
   /* Warm Dark Editorial Theme (Forced default) */
-  --color-canvas: #0E0F11;
-  --color-surface: #16181B;
-  --color-raised: #1E2024;
-  --color-ink: #ECEDE8;
-  --color-muted: #9A9EA6; /* 7.3:1 on canvas */
-  --color-line: rgba(236, 237, 232, 0.12);
-  --color-line-strong: rgba(236, 237, 232, 0.22);
+  --color-canvas: #12100E;
+  --color-surface: #1A1714;
+  --color-raised: #23201C;
+  --color-ink: #F1ECE4;
+  --color-muted: #B8AFA3;
+  --color-line: rgba(241, 236, 228, 0.12);
+  --color-line-strong: rgba(241, 236, 228, 0.22);
 
-  /* Muted terracotta/copper accent */
-  --color-accent: #FF7A5C; /* = opinion ink, the one action colour */
-  --color-accent-strong: #FF967D;
-  --color-on-accent: #0E0F11;
+  /* Amber accent */
+  --color-accent: #E8A35F; /* the one action colour */
+  --color-accent-strong: #F0B97F;
+  --color-on-accent: #12100E;
 
   /* Epistemic label hues (subdued for dark mode) */
-  --color-fact: #7DB4FF;
-  --color-analysis: #F2D45C;
-  --color-opinion: #FF7A5C;
-  --color-limitation: #B9BCC2;
+  --color-fact: #8FB6EA;
+  --color-analysis: #E6CC6A;
+  --color-opinion: #E98A6C;
+  --color-limitation: #B8B0A6;
 
   /* Typography */
   --font-sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   
-  --font-display: 'Switzer', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
 
   /* Fluid Typography Scale */
-  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-base: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   --text-lg: clamp(1.125rem, 1.05rem + 0.38vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
@@ -66,12 +69,12 @@
   --color-surface-3: var(--color-raised);
   --color-text: var(--color-ink);
   --color-text-2: var(--color-muted);
-  --color-text-3: #868B93; /* >=4.6:1 on canvas, surface and raised */
+  --color-text-3: #9C9388; /* >=4.5:1 on canvas, surface and raised */
   --color-copper: var(--color-accent);
   --color-copper-strong: var(--color-accent-strong);
   --color-copper-deep: #3A2A26;
 
-  --text-label: 0.75rem; 
+  --text-label: 0.8125rem; 
   --text-meta: 0.8125rem; 
   --text-body: var(--text-base);
   --text-lead: var(--text-lg);
@@ -106,17 +109,17 @@
 }
 
 :root {
-  --color-canvas: #0E0F11;
-  --color-surface: #16181B;
-  --color-raised: #1E2024;
-  --color-ink: #ECEDE8;
-  --color-muted: #9A9EA6;
-  --color-line: rgba(236, 237, 232, 0.12);
-  --color-accent: #FF7A5C;
-  --color-accent-strong: #FF967D;
-  --color-on-accent: #0E0F11;
-  --color-text-3: #868B93;
-  --color-line-strong: rgba(236, 237, 232, 0.22);
+  --color-canvas: #12100E;
+  --color-surface: #1A1714;
+  --color-raised: #23201C;
+  --color-ink: #F1ECE4;
+  --color-muted: #B8AFA3;
+  --color-line: rgba(241, 236, 228, 0.12);
+  --color-accent: #E8A35F;
+  --color-accent-strong: #F0B97F;
+  --color-on-accent: #12100E;
+  --color-text-3: #9C9388;
+  --color-line-strong: rgba(241, 236, 228, 0.22);
 }
 
 /* Light mode foundation — future-proofing per HIG dark-mode.md */
@@ -174,10 +177,10 @@
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-ink);
     font-family: var(--font-display);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
     text-wrap: balance;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   p {
