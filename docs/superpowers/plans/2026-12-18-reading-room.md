@@ -59,3 +59,15 @@
 ### Task 5: Verify
 - [ ] `npm test`, `npm run build` pass.
 - [ ] Browser: home, /projects, a note, /about at 1280px and 375px; no console errors; no horizontal overflow; focus ring visible. Screenshots for the user.
+
+---
+
+### Task 6: Poster-draft touches (added 2026-12-18 at the user's request: "use some designs from the poster draft")
+Source: branch `draft/poster-portfolio`, `poster/src/pages/index.astro` (read with `git show draft/poster-portfolio:poster/src/pages/index.astro`). Adapt to the dark reading-room palette and amber accent; the poster's light paper, red, Anton and uppercase type are NOT carried over.
+**Files:** Modify `src/components/features/projects/ProjectTile.jsx`, `src/components/features/home/SelectedProjectsSection.jsx`, `src/components/features/home/HeroSection.jsx`, `src/pages/Home.jsx`, `src/index.css`; Create `src/components/features/home/OpenQuestionsSection.jsx`
+- [ ] Exhibit cards: ProjectTile becomes a dark card (`bg-surface`, radius 14px, padding 20px, soft shadow) with a radial amber glow from the top-left corner; screenshot bleeds to the card edges at the top, `object-position: top left`, faded into the card with `mask-image: linear-gradient(#000 65%, transparent)`; a two-digit number ("01", "02", … by position) in 13px tertiary above the title; on hover the card lifts 6px (no rotation) and the image scales 1.03 — both off under reduced motion. The whole card is not one link (title stays the link).
+- [ ] Grid stagger: on `lg`, every second card of each row of three (`nth-child(3n+2)`) is offset down 48px; no offset below `lg`.
+- [ ] Ghost word: behind the Projects section heading, the word "Witness" in the serif at `clamp(5rem, 18vw, 15rem)`, `color-mix(in srgb, var(--color-accent) 6%, transparent)`, `aria-hidden`, `pointer-events: none`, clipped so it causes no horizontal overflow.
+- [ ] Hero etymology: above the name, a 13px tertiary line "a- not + dvaita two" with "a-" and "dvaita" in the accent. Hovering the first name opens a small gap after its first letter (margin transition 500ms), off under reduced motion; screen readers still read the plain name.
+- [ ] Closing block on Home, after the rule section: `OpenQuestionsSection` with heading "Some questions are still open." (serif, `--text-5xl`, line break after "questions") and an amber pill link "Leave a question →" to `/contact` (arrow `aria-hidden`, nudges 3px right on hover). Copy comes from the user's own poster draft.
+- [ ] `npm test`, `npm run build` pass; browser check at 1280px and 375px shows no horizontal overflow. Commit.
