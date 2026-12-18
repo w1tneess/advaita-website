@@ -104,6 +104,166 @@
     "order": 1
   },
   {
+    "id": "prj-aporia",
+    "slug": "aporia",
+    "title": "Aporia",
+    "categories": [
+      "technology",
+      "writing"
+    ],
+    "summary": "A self-updating philosophical dispatch: every morning it publishes one primary passage, one Socratic question to sit with, and a digest of newly published philosophy essays.",
+    "description": "A fully static site that updates itself. A daily GitHub Action fetches curated philosophy feeds and a verified primary corpus, distils each new essay into a few takeaways and commits plain JSON, and that commit rebuilds a Next.js static export. There is no server, no database, no tracking and no paid API. Saved items, reflections and read marks stay in the reader's browser.",
+    "role": "Creator and developer.",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "GitHub Actions"
+    ],
+    "status": "in-progress",
+    "visibility": "Public web app and open-source repository.",
+    "published": true,
+    "methodology": [
+      {
+        "title": "A commit is the database",
+        "detail": "The daily job writes JSON into the repository and pushes only when something changed, so the deployed site is plain static files with no runtime requests to third parties."
+      },
+      {
+        "title": "Idempotent harvesting",
+        "detail": "Each item is keyed by a hash of its URL and title, feeds are fetched concurrently with ETag and Last-Modified caching, and a failed feed is skipped rather than breaking the edition."
+      }
+    ],
+    "limitations": [
+      "Takeaways are picked by heuristics, not by reading the essay, so they can miss the point of a piece."
+    ],
+    "links": {
+      "repository": "https://github.com/w1tneess/aporia",
+      "live": "https://aporia-eight.vercel.app",
+      "writeup": null
+    },
+    "featured": false,
+    "order": 2
+  },
+  {
+    "id": "prj-tabula",
+    "slug": "tabula",
+    "title": "Tabula",
+    "categories": [
+      "technology"
+    ],
+    "summary": "A Windows 10/11 setup tool: detect the machine, apply reversible tweaks, reinstall apps from official sources, and undo anything. Clean slate, on demand.",
+    "description": "A personal Windows setup and optimisation tool written in Windows PowerShell 5.1 with a WPF window, shipped as a single file with its SHA-256 hash. It can dry run, apply, install selected apps through winget, cancel and undo, with live status per item. Every change is recorded before it is made, and only tweaks that were documented by Microsoft and tested are switched on.",
+    "role": "Creator and developer.",
+    "tools": [
+      "PowerShell",
+      "WPF",
+      "winget",
+      "Pester"
+    ],
+    "status": "in-progress",
+    "visibility": "Public project and open-source repository.",
+    "published": true,
+    "methodology": [
+      {
+        "title": "Verified before enabled",
+        "detail": "Each tweak is held back until its registry key is documented and it has been applied and undone in Windows Sandbox; so far 3 of 21 have passed."
+      },
+      {
+        "title": "Look first, run second",
+        "detail": "A restore point comes first, a dry run previews every change, and Undo last run puts tweaks back."
+      }
+    ],
+    "limitations": [
+      "Version 0.1.x: tested in Windows Sandbox on Windows 11, not yet on Windows 10 or real hardware."
+    ],
+    "links": {
+      "repository": "https://github.com/w1tneess/tabula",
+      "live": null,
+      "writeup": null
+    },
+    "featured": false,
+    "order": 3
+  },
+  {
+    "id": "prj-zerolink",
+    "slug": "zerolink",
+    "title": "ZeroLink",
+    "categories": [
+      "technology"
+    ],
+    "summary": "An auditable, zero-telemetry URL shortener. Add a + to any short link to see where it goes before you visit; no cookies, no visitor details, no outside services.",
+    "description": "A public and personal URL shortener in one deployment. Anyone can make a short-lived public link, while the owner gets a private workspace for permanent links with custom endings, visit limits, end dates, passwords and notes. The destination is never rewritten, every link can be previewed before opening, and only a single visit total is kept.",
+    "role": "Creator and developer.",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "status": "in-progress",
+    "visibility": "Public web app and open-source repository (MIT).",
+    "published": true,
+    "methodology": [
+      {
+        "title": "Privacy by omission",
+        "detail": "No IP addresses, devices, locations, referrers, cookies or analytics are stored, and fonts and QR codes are served from the project itself."
+      },
+      {
+        "title": "Safety without a captcha",
+        "detail": "A small puzzle keeps automated traffic out, and destinations are checked for unsafe places before a link is created."
+      }
+    ],
+    "limitations": [],
+    "links": {
+      "repository": "https://github.com/w1tneess/zerolink",
+      "live": "https://zerolink-chi.vercel.app",
+      "writeup": null
+    },
+    "featured": false,
+    "order": 4
+  },
+  {
+    "id": "prj-refract",
+    "slug": "refract",
+    "title": "Refract",
+    "categories": [
+      "technology"
+    ],
+    "summary": "An open-source file converter that runs on your own machine: images, PDFs and audio, as a web app and a native desktop app. No uploads, no accounts, no ads.",
+    "description": "A local-first converter with 11 tools across images (convert, compress to a target size, resize), PDFs (merge, split, reorder, images to PDF, PDF to images, compress, password unlock) and audio (convert, trim). The web app runs every conversion in the browser through WebAssembly workers; the desktop app is pure native Rust with a Slint interface. One shared tool manifest defines the options and limits for both.",
+    "role": "Creator and developer.",
+    "tools": [
+      "Rust",
+      "TypeScript",
+      "React",
+      "WebAssembly",
+      "Slint",
+      "ffmpeg"
+    ],
+    "status": "in-progress",
+    "visibility": "Public open-source repository (GPL-3.0).",
+    "published": true,
+    "methodology": [
+      {
+        "title": "Files never leave the device",
+        "detail": "Conversions run entirely in the browser or the desktop app, with no uploads and no telemetry."
+      },
+      {
+        "title": "One spec, two apps",
+        "detail": "A canonical tool manifest generates the TypeScript and Rust types, so the web and desktop apps support the same tools."
+      }
+    ],
+    "limitations": [
+      "Large audio jobs on the web load about 32 MB of ffmpeg WebAssembly on demand."
+    ],
+    "links": {
+      "repository": "https://github.com/w1tneess/refract",
+      "live": null,
+      "writeup": null
+    },
+    "featured": false,
+    "order": 5
+  },
+  {
     "id": "prj-personal-website",
     "slug": "personal-website",
     "title": "advaitachandra.in",
@@ -143,7 +303,7 @@
       "writeup": null
     },
     "featured": false,
-    "order": 2
+    "order": 6
   },
   {
     "id": "prj-declutter",
@@ -156,7 +316,7 @@
     "description": "Windows app that safely declutters a messy folder: sort by type, find duplicates, large/old files and empty folders. Previews first, never permanently deletes.",
     "role": "Creator and developer.",
     "tools": [
-      "Python"
+      "Rust"
     ],
     "status": "in-progress",
     "visibility": "Public project.",
@@ -169,7 +329,7 @@
       "writeup": null
     },
     "featured": false,
-    "order": 3
+    "order": 7
   },
   {
     "id": "prj-supportadvaita",
@@ -195,7 +355,7 @@
       "writeup": null
     },
     "featured": false,
-    "order": 4
+    "order": 8
   },
   {
     "id": "prj-w1tos-ui",
@@ -221,7 +381,7 @@
       "writeup": null
     },
     "featured": false,
-    "order": 5
+    "order": 9
   },
   {
     "id": "prj-command-deck",
@@ -245,10 +405,10 @@
     "limitations": [],
     "links": {
       "repository": "https://github.com/w1tneess/command-deck",
-      "live": null,
+      "live": "https://deck.advaitachandra.in",
       "writeup": null
     },
     "featured": false,
-    "order": 6
+    "order": 10
   }
 ]
