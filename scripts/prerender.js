@@ -18,6 +18,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
+import { HOME_HIDDEN_PROJECTS } from '../src/config/projectImages.js'
 
 import { allPrerenderRoutes, NAV_ITEMS } from '../src/config/nav.js'
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../src/config/site.js'
@@ -158,7 +159,7 @@ function renderSemanticBody(route, siteData) {
         </div>
         <div class="divide-y divide-line border-t border-b border-line">
           ${projects
-            .filter((p) => p.published)
+            .filter((p) => p.published && !HOME_HIDDEN_PROJECTS.includes(p.slug))
             .map(
               (p) => `
             <article class="py-6 sm:py-8 grid gap-4 sm:grid-cols-[1fr_2fr] items-baseline">

@@ -36,7 +36,7 @@ export default function HeroSection({ profile = {}, latestNote = null, latestPro
 
   const projectHref = [latestProject?.links?.live, latestProject?.links?.repository].find(isSafeUrl)
   const projectStatus = latestProject?.status?.replace(/-/g, ' ')
-  const projectMeta = <p className="mt-1 text-[14px] capitalize text-muted">{projectStatus}</p>
+  const projectMeta = projectStatus ? <p className="mt-1 text-[14px] capitalize text-muted">{projectStatus}</p> : null
 
   return (
     <section aria-labelledby="hero-heading">
@@ -89,6 +89,7 @@ export default function HeroSection({ profile = {}, latestNote = null, latestPro
               projectHref ? (
                 <a href={projectHref} target="_blank" rel="noopener noreferrer" className={tileClass}>
                   <Tile label="Latest project" title={latestProject.title} meta={projectMeta} />
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
                 <Link to="/projects" className={tileClass}>

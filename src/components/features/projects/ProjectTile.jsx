@@ -5,8 +5,7 @@ const GLOW = 'radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--color-
 
 export default function ProjectTile({ project, index = 0 }) {
   const image = PROJECT_IMAGES[project.slug]
-  const rawLink = project.links?.live || project.links?.repository
-  const link = isSafeUrl(rawLink) ? rawLink : null
+  const link = [project.links?.live, project.links?.repository].find(isSafeUrl) ?? null
   const category = project.categories?.[0]
   const meta = [category && category[0].toUpperCase() + category.slice(1), project.tools?.slice(0, 3).join(', ')]
     .filter(Boolean)
@@ -41,7 +40,7 @@ export default function ProjectTile({ project, index = 0 }) {
         {meta && <p className="mt-2 text-[14px] text-muted">{meta}</p>}
         <h3 className="mt-2 font-display text-[length:var(--text-2xl)] leading-tight">
           {link ? (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+            <a href={link} target="_blank" rel="noopener noreferrer" className="hover:text-accent focus-visible:outline-none">
               {project.title}
               <span className="sr-only"> (opens in new tab)</span>
             </a>
