@@ -10,7 +10,7 @@ export default function ActiveInquiriesSection({ philosophy = {} }) {
   const sentence = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}.` : `${names[0]}.`
 
   return (
-    <section id="inquiries" className="shell folio py-24 lg:py-36 border-t border-line" aria-labelledby="reading-heading">
+    <section id="inquiries" className="shell folio py-20 lg:py-28 border-t border-line" aria-labelledby="reading-heading">
       <div className="folio-margin mb-6 lg:mb-0" data-reveal>
         <h2 id="reading-heading" className="text-[length:var(--text-2xl)] tracking-[-0.03em]">Reading now</h2>
         <PenStroke seed={2} className="mt-1" />
